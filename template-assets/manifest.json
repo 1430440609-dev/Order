@@ -25,6 +25,31 @@
     ]
   },
   {
+    "id": "名片/SONY（名字+邮箱+电话）",
+    "kind": "名片",
+    "name": "SONY（名字+邮箱+电话）",
+    "psd": "template-assets/名片/SONY（名字+邮箱+电话）.psd",
+    "preview": "template-assets/名片/SONY（名字+邮箱+电话）.png",
+    "fields": [
+      {
+        "label": "名字",
+        "layer": "名字",
+        "example": "LiJung Duan"
+      },
+      {
+        "label": "邮箱",
+        "layer": "邮箱",
+        "example": "lijung.duan@sony-support.com"
+      },
+      {
+        "label": "电话",
+        "layer": "电话",
+        "example": "15988605682",
+        "default": "15988605682"
+      }
+    ]
+  },
+  {
     "id": "名片/加拿大航空名片（名字+邮箱）",
     "kind": "名片",
     "name": "加拿大航空名片（名字+邮箱）",

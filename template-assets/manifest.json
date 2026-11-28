@@ -25,6 +25,25 @@
     ]
   },
   {
+    "id": "名片/加拿大航空名片（名字+邮箱）",
+    "kind": "名片",
+    "name": "加拿大航空名片（名字+邮箱）",
+    "psd": "template-assets/名片/加拿大航空名片（名字+邮箱）.psd",
+    "preview": "template-assets/名片/加拿大航空名片（名字+邮箱）.png",
+    "fields": [
+      {
+        "label": "名字",
+        "layer": "名字",
+        "example": "ZHILIN ZHANG"
+      },
+      {
+        "label": "邮箱",
+        "layer": "邮箱",
+        "example": "zhilin.zhang@aircanada.com"
+      }
+    ]
+  },
+  {
     "id": "名片/抖音（名字+邮箱）",
     "kind": "名片",
     "name": "抖音（名字+邮箱）",

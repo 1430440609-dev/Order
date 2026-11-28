@@ -194,19 +194,41 @@ async function renderTemplatePSD(template, values) {
           ? 'lv-phone'
           : template.id === '名片/加拿大航空名片（名字+邮箱）' && field.layer === '邮箱'
             ? 'aircanada-email'
+            : template.id === '名片/华纳公司（名字+邮箱）' && field.layer === '邮箱'
+              ? 'warner-email'
             : template.id === '名片/SONY（名字+邮箱+电话）' && field.layer === '名字'
               ? 'sony-name'
           : ''
     }));
-    const script = `(function(){try{var items=${JSON.stringify(replacements)};var doc=app.activeDocument;if(!doc)throw Error('PSD 没有打开');function find(group,name){for(var i=0;i<group.length;i++){var layer=group[i];if(layer.name===name)return layer;if(layer.layers){var nested=find(layer.layers,name);if(nested)return nested}}return null}for(var j=0;j<items.length;j++){var layer=find(doc.layers,items[j].layer);if(!layer||!layer.textItem)throw Error('找不到文字图层：'+items[j].layer);layer.textItem.contents=items[j].value;if(items[j].style==='lv-name'){layer.textItem.verticalScale=115;layer.textItem.horizontalScale=95}else if(items[j].style==='lv-phone'){layer.textItem.fauxBold=false;layer.textItem.horizontalScale=87.7}else if(items[j].style==='aircanada-email'){layer.textItem.verticalScale=85;layer.textItem.horizontalScale=85;layer.textItem.fauxBold=false}else if(items[j].style==='sony-name'){layer.blendMode=BlendMode.NORMAL}}doc.saveToOE('png')}catch(error){app.echoToOE('TEMPLATE_ERROR:'+error.message)}})();`;
+    const script = `(function(){try{var items=${JSON.stringify(replacements)};var doc=app.activeDocument;if(!doc)throw Error('PSD 没有打开');function find(group,name){for(var i=0;i<group.length;i++){var layer=group[i];if(layer.name===name)return layer;if(layer.layers){var nested=find(layer.layers,name);if(nested)return nested}}return null}for(var j=0;j<items.length;j++){var layer=find(doc.layers,items[j].layer);if(!layer||!layer.textItem)throw Error('找不到文字图层：'+items[j].layer);layer.textItem.contents=items[j].value;if(items[j].style==='lv-name'){layer.textItem.verticalScale=115;layer.textItem.horizontalScale=95}else if(items[j].style==='lv-phone'){layer.textItem.fauxBold=false;layer.textItem.horizontalScale=87.7}else if(items[j].style==='aircanada-email'){layer.textItem.verticalScale=85;layer.textItem.horizontalScale=85;layer.textItem.fauxBold=false;layer.translate(-22,0)}else if(items[j].style==='warner-email'){layer.textItem.fauxBold=false}else if(items[j].style==='sony-name'){layer.blendMode=BlendMode.NORMAL}}doc.saveToOE('png')}catch(error){app.echoToOE('TEMPLATE_ERROR:'+error.message)}})();`;
     templateProgress(75, '正在导出 PNG 图片…');
     const png = await photopeaMessage(frame, script, 90000);
     if (!png) throw new Error('PSD 编辑器没有返回图片');
     templateProgress(100, '生成完成，可以复制或下载');
-    return new Blob([png], {type:'image/png'});
+    const result = new Blob([png], {type:'image/png'});
+    if (template.id === '名片/华纳公司（名字+邮箱）')
+      return renderWarnerEmail(result, values[template.fields.findIndex(field => field.label === '邮箱')]);
+    return result;
   } finally {
     frame.remove();
   }
+}
+
+async function renderWarnerEmail(blob, email) {
+  const bitmap = await createImageBitmap(blob);
+  const canvas = document.createElement('canvas');
+  canvas.width = bitmap.width;
+  canvas.height = bitmap.height;
+  const context = canvas.getContext('2d');
+  context.drawImage(bitmap, 0, 0);
+  bitmap.close();
+  context.fillStyle = '#fff';
+  context.fillRect(395, 1052, canvas.width - 395, 100);
+  context.fillStyle = '#080808';
+  context.font = 'normal 76px Arial, sans-serif';
+  context.textBaseline = 'alphabetic';
+  context.fillText(email, 399, 1134, canvas.width - 430);
+  return new Promise(resolve => canvas.toBlob(resolve, 'image/png'));
 }
 
 document.getElementById('templateForm').onsubmit = async event => {

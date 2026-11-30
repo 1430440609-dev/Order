@@ -921,7 +921,7 @@ async function copyCommissionOrders(orders){
   }
 
   const text=orders.map(order=>buildCommissionText(order,effectiveCommissionName(order)))
-    .join('\n\n');
+    .join('\n\n'+'-'.repeat(60)+'\n\n');
   try{
     await navigator.clipboard.writeText(text);
     toast(orders.length===1?'文案已复制':`已复制 ${orders.length} 笔提成文案`);

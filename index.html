@@ -718,9 +718,11 @@ function updateCommissionSelection(visibleOrders=commissionOrders(mine())){
   const totalCents=selected.reduce((sum,order)=>sum+Math.round((Number(order.profit)||0)*100),0);
   $('#commissionProfitTotal').textContent=count?`牛逼了可以提 ${money(totalCents/100)}`:'';
   const selectAll=$('#commissionSelectAll');
-  selectAll.checked=count>0&&count===visibleOrders.length;
-  selectAll.indeterminate=count>0&&count<visibleOrders.length;
-  selectAll.disabled=visibleOrders.length===0;
+  const unsettled=visibleOrders.filter(order=>order.commissionSettlement!=='已结款');
+  const selectedUnsettled=unsettled.filter(order=>commissionSelectedIds.has(order.id)).length;
+  selectAll.checked=unsettled.length>0&&selectedUnsettled===unsettled.length;
+  selectAll.indeterminate=selectedUnsettled>0&&selectedUnsettled<unsettled.length;
+  selectAll.disabled=unsettled.length===0;
   $('#commissionSelectedCount').textContent=`已选 ${count} 笔`;
   $('#commissionBulkCopy').disabled=count===0;
   $('#commissionBulkSettlement').disabled=count===0||commissionSettlementSaving;
@@ -959,7 +961,8 @@ $('#commissionCards').addEventListener('change',event=>{
 $('#commissionSelectAll').addEventListener('change',event=>{
   commissionSelectedIds.clear();
   if(event.target.checked){
-    commissionOrders(mine()).forEach(order=>commissionSelectedIds.add(order.id));
+    commissionOrders(mine()).filter(order=>order.commissionSettlement!=='已结款')
+      .forEach(order=>commissionSelectedIds.add(order.id));
   }
   renderCommission();
 });

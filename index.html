@@ -1101,7 +1101,19 @@ $('#recentBody').addEventListener('click',event=>{
   const action=event.target.closest('[data-locate-order]');
   if(action)locateOrder(action.dataset.locateOrder);
 });
-function nav(view){$$('.nav[data-view]').forEach(b=>b.classList.toggle('active',b.dataset.view===view));['dashboard','orders','commission','templates','hotelSearch','staff'].forEach(v=>$('#'+v+'View').classList.toggle('hidden',v!==view));if(view==='orders')renderOrders();if(view==='dashboard')renderDashboard();if(view==='commission')renderCommission();if(view==='templates')renderTemplates();if(view==='hotelSearch'&&!$('#hotelSearchFrame').src)$('#hotelSearchFrame').src='https://1430440609-dev.github.io/Hotel-Search/'};
+let commissionRefreshPending=false;
+async function refreshCommissionOrders(){
+  if(!current||commissionRefreshPending)return;
+  commissionRefreshPending=true;
+  try{
+    await loadOrders();
+    if(!$('#commissionView').classList.contains('hidden'))renderCommission();
+  }catch(error){toast('提成订单同步失败：'+errText(error))}
+  finally{commissionRefreshPending=false}
+}
+function nav(view){$$('.nav[data-view]').forEach(b=>b.classList.toggle('active',b.dataset.view===view));['dashboard','orders','commission','templates','hotelSearch','staff'].forEach(v=>$('#'+v+'View').classList.toggle('hidden',v!==view));if(view==='orders')renderOrders();if(view==='dashboard')renderDashboard();if(view==='commission'){renderCommission();refreshCommissionOrders()}if(view==='templates')renderTemplates();if(view==='hotelSearch'&&!$('#hotelSearchFrame').src)$('#hotelSearchFrame').src='https://1430440609-dev.github.io/Hotel-Search/'};
+window.addEventListener('focus',()=>{if(!$('#commissionView').classList.contains('hidden'))refreshCommissionOrders()});
+setInterval(()=>{if(!document.hidden&&!$('#commissionView').classList.contains('hidden'))refreshCommissionOrders()},30000);
 $$('#orderSubnav .subnav-item').forEach(button=>{
   button.onclick=()=>{selectOrderCategory(button.dataset.category);nav('orders');};
 });

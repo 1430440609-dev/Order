@@ -1,5 +1,26 @@
 [
   {
+    "id": "名片/EXXONMOBIL埃克森美孚名片（名字+邮箱）",
+    "kind": "名片",
+    "name": "EXXONMOBIL埃克森美孚名片（名字+邮箱）",
+    "psd": "template-assets/名片/EXXONMOBIL埃克森美孚名片（名字+邮箱）.psd",
+    "preview": "template-assets/名片/EXXONMOBIL埃克森美孚名片（名字+邮箱）.png",
+    "version": "47e49da6f989",
+    "fields": [
+      {
+        "label": "名字",
+        "layer": "名字",
+        "example": "Chen ChangRui"
+      },
+      {
+        "label": "邮箱",
+        "layer": "邮箱",
+        "example": "changrui.chen@cn-exxonmobil.com.cn",
+        "suffix": "@cn-exxonmobil.com.cn"
+      }
+    ]
+  },
+  {
     "id": "名片/LV（名字+邮箱+电话）",
     "kind": "名片",
     "name": "LV（名字+邮箱+电话）",

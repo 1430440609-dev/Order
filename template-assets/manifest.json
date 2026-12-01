@@ -105,5 +105,31 @@
         "example": "ziman.xu@bytedances.com.cn"
       }
     ]
+  },
+  {
+    "id": "名片/通用电力（名字+电话+邮箱）",
+    "kind": "名片",
+    "name": "通用电力（名字+电话+邮箱）",
+    "psd": "template-assets/名片/通用电力（名字+电话+邮箱）.psd",
+    "preview": "template-assets/名片/通用电力（名字+电话+邮箱）.png",
+    "fields": [
+      {
+        "label": "名字",
+        "layer": "名字",
+        "example": "Jun Wang"
+      },
+      {
+        "label": "邮箱",
+        "layer": "邮箱",
+        "example": "jun.wang@gdsingapore.com.cn",
+        "suffix": "@gdsingapore.com.cn"
+      },
+      {
+        "label": "电话",
+        "layer": "电话",
+        "example": "13369975270",
+        "default": "133699752700"
+      }
+    ]
   }
 ]

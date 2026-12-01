@@ -105,7 +105,7 @@ function openTemplate(template) {
       suffixLabel.textContent = '邮箱后缀（可修改）';
       const suffix = document.createElement('input');
       suffix.name = index + '-suffix';
-      suffix.value = field.example.slice(field.example.indexOf('@'));
+      suffix.value = field.suffix || field.example.slice(field.example.indexOf('@'));
       suffix.required = true;
       suffix.maxLength = 100;
       suffix.pattern = '@[^@\\s]+\\.[^@\\s]+';
@@ -199,7 +199,7 @@ async function renderTemplatePSD(template, values) {
             : template.id === '名片/SONY（名字+邮箱+电话）' && field.layer === '名字'
               ? 'sony-name'
           : ''
-    }));
+    })).filter(item => item.layer !== '__overlay_phone__');
     const script = `(function(){try{var items=${JSON.stringify(replacements)};var doc=app.activeDocument;if(!doc)throw Error('PSD 没有打开');function find(group,name){for(var i=0;i<group.length;i++){var layer=group[i];if(layer.name===name)return layer;if(layer.layers){var nested=find(layer.layers,name);if(nested)return nested}}return null}for(var j=0;j<items.length;j++){var layer=find(doc.layers,items[j].layer);if(!layer||!layer.textItem)throw Error('找不到文字图层：'+items[j].layer);layer.textItem.contents=items[j].value;if(items[j].style==='lv-name'){layer.textItem.verticalScale=115;layer.textItem.horizontalScale=95}else if(items[j].style==='lv-phone'){layer.textItem.fauxBold=false;layer.textItem.horizontalScale=87.7}else if(items[j].style==='aircanada-email'){layer.textItem.verticalScale=85;layer.textItem.horizontalScale=85;layer.textItem.fauxBold=false;layer.translate(-25,0)}else if(items[j].style==='warner-email'){layer.textItem.fauxBold=false}else if(items[j].style==='sony-name'){layer.blendMode=BlendMode.NORMAL}}doc.saveToOE('png')}catch(error){app.echoToOE('TEMPLATE_ERROR:'+error.message)}})();`;
     templateProgress(75, '正在导出 PNG 图片…');
     const png = await photopeaMessage(frame, script, 90000);

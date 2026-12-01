@@ -119,6 +119,27 @@
     ]
   },
   {
+    "id": "名片/埃森哲名片（新）（名字+邮箱）",
+    "kind": "名片",
+    "name": "埃森哲名片（新）（名字+邮箱）",
+    "psd": "template-assets/名片/埃森哲名片（新）（名字+邮箱）.psd",
+    "preview": "template-assets/名片/埃森哲名片（新）（名字+邮箱）.png",
+    "version": "fd75ffef79d0",
+    "fields": [
+      {
+        "label": "名字",
+        "layer": "名字",
+        "example": "CAIHONG ZHENG"
+      },
+      {
+        "label": "邮箱",
+        "layer": "邮箱",
+        "example": "caihong.zheng@accentures.com.cn",
+        "suffix": "@accentures.com.cn"
+      }
+    ]
+  },
+  {
     "id": "名片/抖音（名字+邮箱）",
     "kind": "名片",
     "name": "抖音（名字+邮箱）",

@@ -88,6 +88,32 @@
     ]
   },
   {
+    "id": "名片/埃森哲名片（名字+电话+邮箱）",
+    "kind": "名片",
+    "name": "埃森哲名片（名字+电话+邮箱）",
+    "psd": "template-assets/名片/埃森哲名片（名字+电话+邮箱）.psd",
+    "preview": "template-assets/名片/埃森哲名片（名字+电话+邮箱）.png",
+    "fields": [
+      {
+        "label": "名字",
+        "layer": "名字",
+        "example": "Caihong Zheng"
+      },
+      {
+        "label": "邮箱",
+        "layer": "邮箱",
+        "example": "caihong.zheng@accentures.com.cn",
+        "suffix": "@accentures.com.cn"
+      },
+      {
+        "label": "电话",
+        "layer": "电话",
+        "example": "15316201890",
+        "default": "15316261890"
+      }
+    ]
+  },
+  {
     "id": "名片/抖音（名字+邮箱）",
     "kind": "名片",
     "name": "抖音（名字+邮箱）",

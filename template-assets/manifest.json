@@ -5,6 +5,7 @@
     "name": "LV（名字+邮箱+电话）",
     "psd": "template-assets/名片/LV（名字+邮箱+电话）.psd",
     "preview": "template-assets/名片/LV（名字+邮箱+电话）.png",
+    "version": "b2f1b1e74a3a",
     "fields": [
       {
         "label": "名字",
@@ -30,6 +31,7 @@
     "name": "SONY（名字+邮箱+电话）",
     "psd": "template-assets/名片/SONY（名字+邮箱+电话）.psd",
     "preview": "template-assets/名片/SONY（名字+邮箱+电话）.png",
+    "version": "5f9588b00e05",
     "fields": [
       {
         "label": "名字",
@@ -55,6 +57,7 @@
     "name": "加拿大航空名片（名字+邮箱）",
     "psd": "template-assets/名片/加拿大航空名片（名字+邮箱）.psd",
     "preview": "template-assets/名片/加拿大航空名片（名字+邮箱）.png",
+    "version": "994aa59ff34e",
     "fields": [
       {
         "label": "名字",
@@ -74,6 +77,7 @@
     "name": "华纳公司（名字+邮箱）",
     "psd": "template-assets/名片/华纳公司（名字+邮箱）.psd",
     "preview": "template-assets/名片/华纳公司（名字+邮箱）.png",
+    "version": "c7ea0b13c409",
     "fields": [
       {
         "label": "名字",
@@ -93,6 +97,7 @@
     "name": "埃森哲名片（名字+电话+邮箱）",
     "psd": "template-assets/名片/埃森哲名片（名字+电话+邮箱）.psd",
     "preview": "template-assets/名片/埃森哲名片（名字+电话+邮箱）.png",
+    "version": "952abf85f625",
     "fields": [
       {
         "label": "名字",
@@ -119,6 +124,7 @@
     "name": "抖音（名字+邮箱）",
     "psd": "template-assets/名片/抖音（名字+邮箱）.psd",
     "preview": "template-assets/名片/抖音（名字+邮箱）.png",
+    "version": "24ec9649c41d",
     "fields": [
       {
         "label": "名字",
@@ -138,6 +144,7 @@
     "name": "通用电力（名字+电话+邮箱）",
     "psd": "template-assets/名片/通用电力（名字+电话+邮箱）.psd",
     "preview": "template-assets/名片/通用电力（名字+电话+邮箱）.png",
+    "version": "0aaa96655a7f",
     "fields": [
       {
         "label": "名字",

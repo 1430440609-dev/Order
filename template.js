@@ -38,7 +38,7 @@ async function renderTemplates() {
     card.type = 'button';
     card.className = 'panel template-card';
     const img = document.createElement('img');
-    img.src = template.preview;
+    img.src = template.preview + '?v=' + (template.version || '1');
     img.alt = template.name + '预览';
     img.loading = 'lazy';
     const body = document.createElement('span');
@@ -179,7 +179,7 @@ async function renderTemplatePSD(template, values) {
   try {
     await ready;
     templateProgress(20, '正在读取 PSD 文件…');
-    const response = await fetch(template.psd);
+    const response = await fetch(template.psd + '?v=' + (template.version || '1'), {cache:'no-store'});
     if (!response.ok) throw new Error('PSD 文件下载失败');
     const psd = await response.arrayBuffer();
     templateProgress(35, '正在打开 PSD 图层…');

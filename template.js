@@ -156,14 +156,17 @@ function photopeaMessage(frame, payload, timeoutMs = 60000) {
       error ? reject(error) : resolve(image);
     }
     function onMessage(event) {
-      if (event.source !== frame.contentWindow || event.origin !== 'https://www.photopea.com') return;
+      if (event.source !== frame.contentWindow || !['https://www.photopea.com', 'https://photopea.com'].includes(event.origin)) return;
       if (event.data instanceof ArrayBuffer) image = event.data;
       if (typeof event.data === 'string' && event.data.startsWith('TEMPLATE_ERROR:'))
         return finish(new Error(event.data.slice(15)));
-      if (event.data === 'done') finish();
+      if (event.data === 'done') {
+        frame.dataset.photopeaOrigin = event.origin;
+        finish();
+      }
     }
     window.addEventListener('message', onMessage);
-    if (payload !== null) frame.contentWindow.postMessage(payload, 'https://www.photopea.com');
+    if (payload !== null) frame.contentWindow.postMessage(payload, frame.dataset.photopeaOrigin || 'https://www.photopea.com');
   });
 }
 

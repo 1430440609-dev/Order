@@ -173,11 +173,15 @@ async function renderTemplatePSD(template, values) {
   frame.title = 'PSD 模板渲染器';
   frame.setAttribute('aria-hidden', 'true');
   frame.style.cssText = 'position:fixed;left:-10000px;top:0;width:800px;height:600px;border:0;pointer-events:none';
-  const ready = photopeaMessage(frame, null, 90000);
+  const ready = photopeaMessage(frame, null, 30000);
   frame.src = 'https://www.photopea.com/#' + encodeURIComponent(JSON.stringify({environment:{vmode:2}}));
   document.body.append(frame);
   try {
-    await ready;
+    try {
+      await ready;
+    } catch {
+      throw new Error('无法连接 PSD 编辑器 Photopea。请先在这台电脑直接打开 www.photopea.com 检查是否可访问，然后重试。');
+    }
     templateProgress(20, '正在读取 PSD 文件…');
     const response = await fetch(template.psd + '?v=' + (template.version || '1'), {cache:'no-store'});
     if (!response.ok) throw new Error('PSD 文件下载失败');

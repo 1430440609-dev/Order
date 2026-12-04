@@ -222,14 +222,35 @@ async function renderTemplatePSD(template, values) {
     templateProgress(75, '正在导出 PNG 图片…');
     const png = await photopeaMessage(frame, script, 90000);
     if (!png) throw new Error('PSD 编辑器没有返回图片');
+    let result = new Blob([png], {type:'image/png'});
+    if (template.id === '名片/爱尔康名片（名字+邮箱+电话）')
+      result = await renderAlconLevels(result);
+    else if (template.id === '名片/华纳公司（名字+邮箱）')
+      result = await renderWarnerEmail(result, values[template.fields.findIndex(field => field.label === '邮箱')]);
     templateProgress(100, '生成完成，可以复制或下载');
-    const result = new Blob([png], {type:'image/png'});
-    if (template.id === '名片/华纳公司（名字+邮箱）')
-      return renderWarnerEmail(result, values[template.fields.findIndex(field => field.label === '邮箱')]);
     return result;
   } finally {
     frame.remove();
   }
+}
+
+async function renderAlconLevels(blob) {
+  // Photoshop RGB 色阶：输入 0 / 1.00 / 240，输出 0 / 255。
+  const bitmap = await createImageBitmap(blob);
+  const canvas = document.createElement('canvas');
+  canvas.width = bitmap.width;
+  canvas.height = bitmap.height;
+  const context = canvas.getContext('2d');
+  context.drawImage(bitmap, 0, 0);
+  bitmap.close();
+  const image = context.getImageData(0, 0, canvas.width, canvas.height);
+  for (let i = 0; i < image.data.length; i += 4) {
+    for (let channel = 0; channel < 3; channel++)
+      image.data[i + channel] = Math.min(255, Math.round(image.data[i + channel] * 255 / 240));
+  }
+  context.putImageData(image, 0, 0);
+  return new Promise((resolve, reject) => canvas.toBlob(result =>
+    result ? resolve(result) : reject(new Error('爱尔康名片色阶处理失败')), 'image/png'));
 }
 
 async function renderWarnerEmail(blob, email) {

@@ -177,7 +177,10 @@ async function renderTemplatePSD(template, values) {
   frame.setAttribute('aria-hidden', 'true');
   frame.style.cssText = 'position:fixed;left:-10000px;top:0;width:800px;height:600px;border:0;pointer-events:none';
   const ready = photopeaMessage(frame, null, 30000);
-  frame.src = 'https://www.photopea.com/#' + encodeURIComponent(JSON.stringify({environment:{vmode:2}}));
+  const config = {environment:{vmode:2}};
+  if (template.name === '爱尔康名片（名字+邮箱+电话）')
+    config.resources = [new URL('template-assets/fonts/SF-Pro.ttf', location.href).href];
+  frame.src = 'https://www.photopea.com/#' + encodeURIComponent(JSON.stringify(config));
   document.body.append(frame);
   try {
     try {
@@ -195,7 +198,9 @@ async function renderTemplatePSD(template, values) {
     const replacements = template.fields.map((field, i) => ({
       layer: field.layer,
       value: values[i],
-      style: template.id === '名片/LV（名字+邮箱+电话）' && field.layer === '名字'
+      style: template.id === '名片/爱尔康名片（名字+邮箱+电话）'
+        ? 'alcon-sf-pro'
+        : template.id === '名片/LV（名字+邮箱+电话）' && field.layer === '名字'
         ? 'lv-name'
         : template.id === '名片/LV（名字+邮箱+电话）' && field.layer === '电话'
           ? 'lv-phone'
@@ -213,7 +218,7 @@ async function renderTemplatePSD(template, values) {
               ? 'sony-name'
           : ''
     })).filter(item => item.layer !== '__overlay_phone__');
-    const script = `(function(){try{var items=${JSON.stringify(replacements)};var doc=app.activeDocument;if(!doc)throw Error('PSD 没有打开');function find(group,name){for(var i=0;i<group.length;i++){var layer=group[i];if(layer.name===name)return layer;if(layer.layers){var nested=find(layer.layers,name);if(nested)return nested}}return null}for(var j=0;j<items.length;j++){var layer=find(doc.layers,items[j].layer);if(!layer||!layer.textItem)throw Error('找不到文字图层：'+items[j].layer);layer.textItem.contents=items[j].value;if(items[j].style==='lv-name'){layer.textItem.verticalScale=115;layer.textItem.horizontalScale=95}else if(items[j].style==='lv-phone'){layer.textItem.fauxBold=false;layer.textItem.horizontalScale=87.7}else if(items[j].style==='aircanada-email'){layer.textItem.verticalScale=85;layer.textItem.horizontalScale=85;layer.textItem.fauxBold=false;layer.translate(-25,0)}else if(items[j].style==='warner-email'){layer.textItem.fauxBold=false}else if(items[j].style==='accenture-name'){var bounds=layer.bounds;var left=parseFloat(bounds[0]),right=parseFloat(bounds[2]);if(isFinite(left)&&isFinite(right))layer.translate(1328-(left+right)/2,0)}else if(items[j].style==='accenture-new-name'){var bounds=layer.bounds;var left=parseFloat(bounds[0]),right=parseFloat(bounds[2]);if(isFinite(left)&&isFinite(right))layer.translate(266-(left+right)/2,0)}else if(items[j].style==='exxon-email'){layer.textItem.horizontalScale=70}else if(items[j].style==='sony-name'){layer.blendMode=BlendMode.NORMAL}}doc.saveToOE('png')}catch(error){app.echoToOE('TEMPLATE_ERROR:'+error.message)}})();`;
+    const script = `(function(){try{var items=${JSON.stringify(replacements)};var doc=app.activeDocument;if(!doc)throw Error('PSD 没有打开');function find(group,name){for(var i=0;i<group.length;i++){var layer=group[i];if(layer.name===name)return layer;if(layer.layers){var nested=find(layer.layers,name);if(nested)return nested}}return null}for(var j=0;j<items.length;j++){var layer=find(doc.layers,items[j].layer);if(!layer||!layer.textItem)throw Error('找不到文字图层：'+items[j].layer);layer.textItem.contents=items[j].value;if(items[j].style==='alcon-sf-pro'){layer.textItem.font='SFPro-Regular'}else if(items[j].style==='lv-name'){layer.textItem.verticalScale=115;layer.textItem.horizontalScale=95}else if(items[j].style==='lv-phone'){layer.textItem.fauxBold=false;layer.textItem.horizontalScale=87.7}else if(items[j].style==='aircanada-email'){layer.textItem.verticalScale=85;layer.textItem.horizontalScale=85;layer.textItem.fauxBold=false;layer.translate(-25,0)}else if(items[j].style==='warner-email'){layer.textItem.fauxBold=false}else if(items[j].style==='accenture-name'){var bounds=layer.bounds;var left=parseFloat(bounds[0]),right=parseFloat(bounds[2]);if(isFinite(left)&&isFinite(right))layer.translate(1328-(left+right)/2,0)}else if(items[j].style==='accenture-new-name'){var bounds=layer.bounds;var left=parseFloat(bounds[0]),right=parseFloat(bounds[2]);if(isFinite(left)&&isFinite(right))layer.translate(266-(left+right)/2,0)}else if(items[j].style==='exxon-email'){layer.textItem.horizontalScale=70}else if(items[j].style==='sony-name'){layer.blendMode=BlendMode.NORMAL}}doc.saveToOE('png')}catch(error){app.echoToOE('TEMPLATE_ERROR:'+error.message)}})();`;
     templateProgress(75, '正在导出 PNG 图片…');
     const png = await photopeaMessage(frame, script, 90000);
     if (!png) throw new Error('PSD 编辑器没有返回图片');

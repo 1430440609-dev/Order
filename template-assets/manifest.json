@@ -181,6 +181,33 @@
     ]
   },
   {
+    "id": "名片/爱尔康名片（名字+邮箱+电话）",
+    "kind": "名片",
+    "name": "爱尔康名片（名字+邮箱+电话）",
+    "psd": "template-assets/名片/爱尔康名片（名字+邮箱+电话）.psd",
+    "preview": "template-assets/名片/爱尔康名片（名字+邮箱+电话）.png",
+    "version": "2dd8a56be0d1",
+    "fields": [
+      {
+        "label": "名字",
+        "layer": "名字",
+        "example": "Bingda Li"
+      },
+      {
+        "label": "邮箱",
+        "layer": "邮箱",
+        "example": "bingda.li@alcon-cn.com",
+        "suffix": "@alcon-cn.com"
+      },
+      {
+        "label": "电话",
+        "layer": "电话",
+        "example": "18861762731",
+        "default": "18861051763"
+      }
+    ]
+  },
+  {
     "id": "名片/通用电力（名字+电话+邮箱）",
     "kind": "名片",
     "name": "通用电力（名字+电话+邮箱）",
